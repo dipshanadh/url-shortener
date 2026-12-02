@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>URL Shortener</title>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900">URL Shrinker</h1>
+      <p class="mt-1 text-sm text-slate-500">Paste a long link below to generate a compact, trackable URL.</p>
+    </div>
+
+    <form action="/urls" method="POST" class="my-8 flex flex-col sm:flex-row gap-3">
+      <label for="fullUrl" class="sr-only">URL</label>
+      <input
+        required
+        placeholder="Enter a URL (e.g., https://example.com/very/long/path)"
+        type="url"
+        name="fullUrl"
+        id="fullUrl"
+        class="w-full flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-xs transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+      >
+      <button
+        type="submit"
+        class="inline-flex cursor-pointer items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:outline-none"
+      >
+        Shrink
+      </button>
+    </form>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+      <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+        <thead class="bg-slate-50/80 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          <tr>
+            <th scope="col" class="px-6 py-3.5">Full URL</th>
+            <th scope="col" class="px-6 py-3.5">Short URL</th>
+            <th scope="col" class="px-6 py-3.5">Clicks</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {{#each urls}}
+          <tr class="transition hover:bg-slate-50/70">
+            <td class="max-w-xs truncate px-6 py-4 font-medium text-slate-700 sm:max-w-md">
+              {{this.full}}
+            </td>
+            <td class="px-6 py-4">
+              <a href="/{{this.short}}" class="font-medium text-emerald-600 underline decoration-emerald-600/30 underline-offset-4 hover:text-emerald-700">
+                {{this.short}}
+              </a>
+            </td>
+            <td class="px-6 py-4 font-mono text-slate-600">{{this.clicks}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
